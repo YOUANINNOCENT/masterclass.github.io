@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masterclass JavaScript DOM</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.8;
+    margin: 40px;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+h1, h2, h3 {
+    color: #1e3a8a;
+}
+
+nav {
+    background:#e0e7ff;
+    padding:20px;
+    border-radius:8px;
+    margin-bottom:40px;
+}
+
+nav ul {
+    list-style:none;
+    padding-left:0;
+}
+
+nav li {
+    margin-bottom:8px;
+}
+
+nav a {
+    text-decoration:none;
+    color:#1e3a8a;
+    font-weight:bold;
+}
+
+section {
+    margin-bottom:40px;
+    padding:25px;
+    background:white;
+    border-radius:8px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.05);
+}
+
+pre {
+    background:#111827;
+    color:#f9fafb;
+    padding:15px;
+    border-radius:6px;
+    overflow-x:auto;
+}
+
+p {
+    margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎓 Masterclass Complète : JavaScript & DOM</h1>
+
+<nav>
+<h2> Sommaire</h2>
+<ul>
+<li><a href="#intro">1. Introduction au DOM</a></li>
+<li><a href="#architecture">2. Architecture du DOM</a></li>
+<li><a href="#interfaces">3. Les Interfaces du DOM</a></li>
+<li><a href="#selection">4. Sélection des éléments</a></li>
+<li><a href="#manipulation">5. Manipulation du contenu</a></li>
+<li><a href="#classes">6. Manipulation des classes</a></li>
+<li><a href="#events">7. Gestion des événements</a></li>
+<li><a href="#delegation">8. Event Delegation</a></li>
+<li><a href="#projet">9. Mini-Projet</a></li>
+<li><a href="#conclusion">10. Conclusion</a></li>
+<li><a href="#ressources">11. Ressources</a></li>
+</ul>
+</nav>
+
+<section id="intro">
+<h2>1️⃣ Introduction au DOM</h2>
+<p>
+Le DOM (Document Object Model) est une représentation en mémoire d’une page HTML.
+Lorsque le navigateur charge une page, il transforme le code HTML en une structure en arbre.
+</p>
+<p>
+JavaScript peut ensuite lire, modifier, ajouter ou supprimer des éléments dans cette structure.
+C’est ce mécanisme qui rend les sites web interactifs.
+</p>
+</section>
+
+<section id="architecture">
+<h2>2️⃣ Architecture du DOM</h2>
+<p>
+Le DOM est organisé sous forme d’arbre hiérarchique.
+Chaque balise HTML devient un nœud (Node).
+</p>
+
+<pre>
+Document
+ └── html
+      └── body
+           ├── h1
+           └── p
+</pre>
+
+<p>
+Cette organisation permet de naviguer entre parent, enfant et éléments voisins.
+</p>
+</section>
+
+<section id="interfaces">
+<h2>3️⃣ Les Interfaces du DOM</h2>
+
+<p>
+Le DOM est composé de nombreuses interfaces qui travaillent ensemble.
+Comprendre leur hiérarchie aide à mieux comprendre comment fonctionne JavaScript dans le navigateur.
+</p>
+
+<h3>Interfaces principales</h3>
+<ul>
+<li><strong>Window</strong> : représente la fenêtre du navigateur.</li>
+<li><strong>EventTarget</strong> : permet d’attacher des événements.</li>
+<li><strong>Node</strong> : base de tous les nœuds du DOM.</li>
+<li><strong>Document</strong> : représente la page HTML actuelle.</li>
+<li><strong>Element</strong> : représente un élément HTML spécifique.</li>
+<li><strong>HTMLElement</strong> : spécialisation de Element pour HTML.</li>
+</ul>
+
+<p>
+Ces interfaces fonctionnent grâce à l’héritage.
+Par exemple, un Element hérite de Node, qui hérite lui-même de EventTarget.
+</p>
+</section>
+
+<section id="selection">
+<h2>4️⃣ Sélection des éléments</h2>
+<p>
+Pour manipuler un élément, il faut d’abord le sélectionner.
+JavaScript propose plusieurs méthodes.
+</p>
+
+<pre>
+document.querySelector("p")
+document.getElementById("id")
+document.querySelectorAll(".classe")
+</pre>
+
+<p>
+querySelector est la méthode moderne recommandée car elle accepte les sélecteurs CSS.
+</p>
+</section>
+
+<section id="manipulation">
+<h2>5️⃣ Manipulation du contenu</h2>
+<p>
+Une fois sélectionné, on peut modifier le contenu d’un élément.
+</p>
+
+<pre>
+element.textContent = "Nouveau texte"
+element.innerHTML = "&lt;strong&gt;Gras&lt;/strong&gt;"
+</pre>
+
+<p>
+textContent est plus sécurisé.
+innerHTML permet d’injecter du HTML mais doit être utilisé avec prudence.
+</p>
+</section>
+
+<section id="classes">
+<h2>6️⃣ Manipulation des classes</h2>
+<p>
+La propriété classList permet d’ajouter ou supprimer des classes CSS dynamiquement.
+</p>
+
+<pre>
+element.classList.add("active")
+element.classList.remove("active")
+element.classList.toggle("active")
+</pre>
+
+<p>
+C’est la méthode recommandée pour modifier l’apparence d’un élément.
+</p>
+</section>
+
+<section id="events">
+<h2>7️⃣ Gestion des événements</h2>
+<p>
+Les événements permettent de réagir aux actions de l’utilisateur (clic, clavier, souris…).
+</p>
+
+<pre>
+button.addEventListener("click", function(event) {
+   console.log("Clique détecté")
+})
+</pre>
+
+<p>
+Les événements remontent dans l’arbre DOM : c’est le phénomène de "bubbling".
+</p>
+</section>
+
+<section id="delegation">
+<h2>8️⃣ Event Delegation</h2>
+<p>
+L’Event Delegation consiste à placer un seul écouteur sur un parent plutôt que sur chaque élément enfant.
+</p>
+
+<pre>
+parent.addEventListener("click", function(e) {
+    if(e.target.matches("button")) {
+        console.log("Bouton cliqué")
+    }
+})
+</pre>
+
+<p>
+Cette technique améliore les performances et simplifie le code.
+</p>
+</section>
+
+<section id="projet">
+<h2>9️⃣ Mini-Projet : To-Do List</h2>
+<p>
+Ce projet met en pratique la création dynamique d’éléments et la gestion d’événements.
+</p>
+
+<pre>
+const input = document.getElementById("taskInput")
+const button = document.getElementById("addBtn")
+const list = document.getElementById("taskList")
+
+button.addEventListener("click", function() {
+    if(input.value.trim() === "") return
+
+    const li = document.createElement("li")
+    li.textContent = input.value
+
+    li.addEventListener("click", function() {
+        li.remove()
+    })
+
+    list.appendChild(li)
+    input.value = ""
+})
+</pre>
+</section>
+
+<section id="conclusion">
+<h2> Conclusion Générale</h2>
+<p>
+Le DOM est la base du développement front-end moderne.
+Il permet de créer des interfaces dynamiques et interactives.
+</p>
+<p>
+
+</p>
+</section>
+
+
+
+</body>
+</html>
